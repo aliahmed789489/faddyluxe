@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-montserrat);
+  --font-serif: var(--font-playfair);
+  --font-script: var(--font-script);
+
+  --color-luxury-pink: #E75480;
+  --color-glitter-silver: #C0C0C0;
+  --color-luxury-black: #1A1A1A;
+  --color-luxury-white: #FDFDFD;
+}
+
+@layer base {
+  body {
+    @apply font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+.glass {
+  @apply bg-white/10 backdrop-blur-md border border-white/20;
+}
+
+.glitter-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.glitter-hover::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 20%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.glitter-hover:hover::after {
+  opacity: 1;
+  animation: glitter 2s infinite linear;
+}
+
+@keyframes glitter {
+  0% { transform: translate(-10%, -10%) rotate(0deg); }
+  100% { transform: translate(10%, 10%) rotate(360deg); }
+}
